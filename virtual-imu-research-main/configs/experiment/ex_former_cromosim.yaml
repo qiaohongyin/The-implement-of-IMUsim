@@ -1,0 +1,46 @@
+mode:
+  choice: [train, test, train/test, sweep]
+  value: null
+prediction_type:
+  choice: [direct, residual]
+  value: direct
+rotation_format:
+  choice: [quat, matrix, rotvec]
+  value: quat
+sensor_units:
+  acc: m/s^2
+  gyro: rad/s
+use_triple_triangles: false
+calibrate_rotation: false
+transform_distribution: true
+z_normalize: true
+window_size: 120
+window_stride: 24 # overlap 80%
+batch_size: 256
+lr: 0.001
+weight_decay: 0.001
+epochs:
+  minimum: 15
+  maximum: 500
+loss_func:
+  choice: [MSE, STFT, MSE+STFT, MultiResSTFT]
+  value: MSE
+loss_weights:
+  alpha:
+    range: [0.0, 1.0]
+    value: 0.75
+  stft:
+    spectral: 0.125
+    magnitude: 0.125
+stft_params:
+  fft_size: 16
+  fft_sizes: [16, 32, 64]
+  shift_size: 4
+  shift_sizes: [4, 8, 16]
+  win_length: 16
+  win_lengths: [16, 32, 64]
+data_augmentation:
+  random_rotation:
+    enabled: true
+    degree: 1
+resume_from_checkpoint: null

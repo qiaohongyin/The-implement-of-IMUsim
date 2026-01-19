@@ -1,0 +1,103 @@
+defaults:
+  - common
+  - path
+  - dataset: latter/mig_har
+  - model: latter/gat
+  - _self_
+metadata:
+  name: exp-latter
+experiment:
+  mode:
+    choice: [train, test, train/test, sweep]
+    value: null
+  rotation_format:
+    choice: [quat, matrix, rotvec]
+    value: quat
+  sensor_units:
+    acc: m/s^2
+    gyro: rad/s
+  z_normalize: true
+  window_size: 120
+  window_stride: 24 # overlap 80%
+  lr: 0.001
+  virtual_frame_rate: 60
+
+  loss_func:
+    choice: [MSE, STFT, MSE+STFT, Huber, MultiResSTFT]
+    value: MSE
+  loss_weights:
+    alpha:
+      range: [0.0, 1.0]
+      value: 0.75
+    stft:
+      spectral: 0.125
+      magnitude: 0.125
+  stft_params:
+    fft_size: 16
+    fft_sizes: [16, 32, 64]
+    shift_size: 4
+    shift_sizes: [4, 8, 16]
+    win_length: 16
+    win_lengths: [16, 32, 64]
+
+  epochs:
+      minimum: 1
+      maximum: 50
+  early_stopping:
+    disabled: false
+    min_delta: 0.0
+    patience: 10
+    monitor: val_RMSE/sum
+    mode: min
+  resume_from_checkpoint: null
+
+  graph_sampler: hop_skip_sampler
+  neighbor_loader:
+    batch_size: 4
+    num_neighbors: [3, 1, 1, 1, 1]
+  random_walk_sampler:
+    num_steps: 16384
+    walk_length: 16
+    batch_size: 8
+    sample_coverage: 0
+  hop_skip_sampler:
+    num_steps_in_epoch: 16384
+    num_subgraph_in_batch: 8
+    max_nodes_per_hop: 8
+    min_nodes_per_hop: 2
+    max_nhop: 10
+
+  kinematic_tree_sampler:
+    num_steps_in_epoch: 4096
+    num_subgraph_in_batch: 2
+    node_sensors_map: # node_name: [MIG_HAR_SENSOR_IDs]
+      PELVIS: [162, 163, 168, 169]
+      STERNUM: [5, 36, 8, 39]
+      LEFT_SHOULDER: [35, 91, 92, 116, 178, 179]
+      LEFT_UPPER_ARM: [96, 99]
+      LEFT_FOREARM: [108, 111, 114]
+      RIGHT_SHOULDER: [0, 66, 67, 119, 203, 204]
+      RIGHT_UPPER_ARM: [71, 74]
+      RIGHT_FOREARM: [83, 86, 89]
+      LEFT_UPPER_LEG: [278, 281, 284]
+      LEFT_LOWER_LEG: [301, 304, 307]
+      RIGHT_UPPER_LEG: [234, 237, 240]
+      RIGHT_LOWER_LEG: [259, 262, 265]
+
+debug_params:
+  dataset:
+    split:
+      train: [subject1]
+      val: [subject11]
+      test: [subject12]
+  experiment:
+    epochs:
+      minimum: 1
+      maximum: 1
+    hop_skip_sampler:
+      num_steps_in_epoch: 1024
+    kinematic_tree_sampler:
+      num_steps_in_epoch: 256
+    early_stopping:
+      disabled: true
+    resume_from_checkpoint: null

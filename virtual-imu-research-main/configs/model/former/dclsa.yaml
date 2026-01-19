@@ -1,0 +1,21 @@
+name: DCLSA
+input:
+  acc: true
+  gyro: true
+  trajectory_pos: false
+  trajectory_rot: false
+  relative_pos: false
+  root_translation: false
+  ground_distance: false
+  joint_rotation: false # 0 or 24
+output:
+  acc: true
+  gyro: true
+conv_kernel_size: 3
+conv_channels: [64, 128, 256]
+lstm_layers: 2
+bidirectional: true
+attention_heads: 8
+linear_channels: [256, 128, 64]
+dropout: 0.25
+skip_connection: false

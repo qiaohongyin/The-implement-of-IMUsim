@@ -1,0 +1,57 @@
+defaults:
+  - common
+  - path
+  - dataset: real_world
+  - model/former: dclsa
+  - model/latter: gat
+  - _self_
+metadata:
+  name: exp-har
+
+model:
+  name: DCL-HAR
+
+experiment:
+  mode:
+    choice: [train, test, train/test]
+    value: train/test
+  virtual_frame_rate: 60
+  sensor_units:
+    acc: m/s^2
+    gyro: rad/s
+  z_normalize: false
+  window_size: 120
+  window_stride:
+    real: 24
+    virtual: 120
+  sensor_placements: [forearm, upperarm]
+  batch_size: 256
+  dataset: "real_world+imusim"
+  resume_from_checkpoint: # /volumes/cafe-storage/codes/virtual-imu/outputs/models/exp-har/2025-01-30T13-04-18_282083_c5c5f60e953a/epoch=42-val_loss=0.64958.ckpt
+    former:
+      acc: /volumes/cafe-storage/codes/virtual-imu/outputs/models/exp-former/2025-01-30T01-34-24_494958_ex-former1-dclsa-runner-1-vc4g5/epoch=57-val_loss=0.34256.ckpt
+      gyro: /volumes/cafe-storage/codes/virtual-imu/outputs/models/exp-former/2025-01-30T01-34-24_741027_ex-former1-dclsa-runner-2-s4n9q/epoch=29-val_loss=0.10340.ckpt
+    latter: null
+
+  epochs:
+    maximum: 10
+    minimum: 1
+
+  early_stopping:
+    disabled: false
+    min_delta: 0.0
+    patience: 10
+    monitor: val_f1
+    mode: max
+  
+debug_params:
+  experiment:
+    epochs:
+      maximum: 1
+      minimum: 1
+  dataset:
+    split:
+      subjects:
+        train: ["proband1"]
+        val: ["proband2"]
+        test: ["proband3"]

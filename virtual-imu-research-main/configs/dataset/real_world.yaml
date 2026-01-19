@@ -1,0 +1,18 @@
+name: RealWorld
+split:
+  subjects:
+    train: [proband1, proband2, proband3, proband4, proband5, proband6, proband7, proband8, proband9, proband10]
+    val: [proband11, proband12]
+    test: [proband13, proband14, proband15]
+num_classes: 8
+classes: [walking, running, jumping, sitting, standing, lying, falling, picking]
+sensors:
+  count: 7
+  placements:
+    chest: [3933, 3254, 3255]
+    forearm: [4815, 4816, 4797]
+    head: [804, 799, 805]
+    shin: [3704, 3707, 3706]
+    thigh: [4112, 5709, 9025]
+    upperarm: [5399, 3947, 3951]
+    waist: [6715, 5943, 3967]

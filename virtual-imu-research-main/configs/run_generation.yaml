@@ -1,0 +1,15 @@
+defaults:
+  - common
+  - path
+  - dataset: latter/mig_har
+  - model: latter/gat
+  - _self_
+  # - override hydra/hydra_logging: disabled
+  # - override hydra/job_logging: disabled 
+metadata:
+  name: exp-generation
+
+experiment:
+  mode:
+    choice: [imu_sim, gen_model]
+    value: null

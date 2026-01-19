@@ -1,0 +1,22 @@
+path:
+  smpl:
+    t_pose: /volumes/cafe-storage/codes/virtual-imu/smpl.npz
+  dataset: 
+    root: /volumes/cafe-storage/dataStoreRoot
+    mig_har: ${.root}/Meshed_IMU_Garment_HAR_Dataset/data
+    total_capture: ${.root}/TotalCapture/processed/v2
+    andy_lab: ${.root}/AnDy-Lab-One-Person
+    meidai: ${.root}/meidai/dataset/v1
+    amass: ${.root}/AMASS_gen/processed/v1
+    real_world: ${.root}/realworld2016_dataset
+  output:
+    root: /volumes/cafe-storage/codes/virtual-imu/outputs
+    dataset_cache: ${.root}/dataset_cache
+    logs: 
+      root: ${..root}/${metadata.name}/${metadata.timestamp}_${env.hostname}
+      tensorboard: ${..root}/tensorboard
+      wandb: ${.root}/wandb
+      hydra: ${.root}/hydra
+    lightning: ${.root}/lightning_logs
+    model: ${.root}/models/${metadata.name}/${metadata.timestamp}_${env.hostname}
+    figures: ${.root}/figures/${metadata.name}/${metadata.timestamp}_${env.hostname}

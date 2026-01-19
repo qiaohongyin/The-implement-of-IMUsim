@@ -1,0 +1,10 @@
+name: GATConv
+sensor_dim: 6
+sensor_pos_hidden_dim: 16
+# edge_dim: 10
+edge_hidden_dim: 64
+conv_channels: [64, 128]
+conv_kernel_size: 3
+gat_heads: [8, 8, 8]
+dropout: 0.25
+skip_connection: true

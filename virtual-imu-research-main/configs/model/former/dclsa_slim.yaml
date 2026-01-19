@@ -1,0 +1,13 @@
+name: DCLSA-slim
+predict_multiple_sensors: false
+sensor_dim: 6
+joint_count: 24
+use_joint_rotation: false
+conv_kernel_size: 3
+conv_channels: [16, 32, 64]
+lstm_layers: 2
+bidirectional: true
+attention_heads: 8
+linear_channels: [128, 256, 512]
+dropout: 0.25
+skip_connection: false

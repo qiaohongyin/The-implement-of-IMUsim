@@ -1,0 +1,58 @@
+defaults:
+  - common
+  - path
+  - dataset: meidai
+  - model/former: dclsa
+  - model/latter: gat
+  - _self_
+metadata:
+  name: exp-whole-model
+model:
+  name: ${model.former.name}+${model.latter.name}
+experiment:
+  mode:
+    choice: [train, test, train/test]
+    value: null
+  virtual_frame_rate: 60
+  rotation_format:
+    choice: [quat, matrix, rotvec]
+    value: quat
+  sensor_units:
+    acc: m/s^2
+    gyro: rad/s
+  window_size: 120
+  window_stride: 24 # overlap 80%
+  batch_size: 256
+
+  former:
+    # prediction_type:
+    #   choice: [direct, residual]
+    #   value: direct
+    # use_triple_triangles: false
+    calibrate_rotation: true
+    transform_distribution: true
+    z_normalize: true
+
+
+  latter:
+    z_normalize: true
+    kinematic_tree_sampler:
+      num_steps_in_epoch: 4096
+      num_subgraph_in_batch: 2
+      node_sensors_map: # node_name: [MIG_HAR_SENSOR_IDs]
+        PELVIS: [162, 163]
+        STERNUM: [39]
+        # LEFT_SHOULDER: [92]
+        LEFT_UPPER_ARM: [92]
+        LEFT_FOREARM: [113]
+        # RIGHT_SHOULDER: [67]
+        RIGHT_UPPER_ARM: [67]
+        RIGHT_FOREARM: [88]
+
+
+  resume_from_checkpoint:
+    former: outputs/models/exp-former/2025-01-23T21-57-39_279745_c5c5f60e953a/epoch=49-val_loss=0.35077.ckpt
+    latter: outputs/models/exp-latter/2025-01-25T00-52-38_429975_c5c5f60e953a/epoch=46-val_loss=0.22262.ckpt
+debug_params:
+  experiment:
+    mode: train

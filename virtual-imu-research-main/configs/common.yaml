@@ -1,0 +1,18 @@
+debug: true
+metadata:
+  name: null
+  timestamp: ${now:%Y-%m-%dT%H-%M-%S_%f}
+env:
+  hostname: ${oc.env:HOSTNAME}
+logging:
+  use_wandb: true
+  use_tensorboard: true
+hydra:
+  output_subdir: null
+  run:  
+    dir: ${path.output.logs.hydra}
+  job:
+    chdir: false
+# defaults:
+#     - override hydra/hydra_logging: disabled
+#     - override hydra/job_logging: disabled 

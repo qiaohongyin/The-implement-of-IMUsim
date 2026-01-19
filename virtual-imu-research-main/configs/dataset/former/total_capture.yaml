@@ -1,0 +1,24 @@
+name: TotalCapture
+split:
+  subjects:
+    train: [S1, S2, S3]
+    val: [S4]
+    test: [S5]
+  # sensors:
+  #   train: [R_LowArm, R_Foot, Pelvis]
+  #   val: [R_LowArm, L_LowArm]
+  #   test: [R_LowArm, L_LowArm]
+sensors:
+  count: 1
+  frame_rate: 15
+  unit:
+    acc: m/s^2
+    gyro: rad/s
+  placements:
+    atr01: [[5669, 5667, 5670], [5702, 5430, 5669],  [5702, 5670, 5740]]
+    atr02: [[2208, 1969, 2241], [1969, 2244, 1961],  [2206, 2244, 2208]]
+
+motion:
+  frame_rate: 15
+  type: smpl
+

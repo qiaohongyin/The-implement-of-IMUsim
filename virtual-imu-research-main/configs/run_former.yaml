@@ -1,0 +1,45 @@
+defaults:
+  - common
+  - path
+  - dataset: former/total_capture
+  - model: former/dclsa
+  - experiment: ex_former_cromosim
+  # - sweep: ex_former1
+  - _self_
+metadata:
+  name: exp-former
+model:
+  output:
+    acc: true
+    gyro: true
+  input:
+    acc: true
+    gyro: true
+    trajectory_pos: false
+    trajectory_rot: false
+    joint_rotation: false # 0 or 24
+  dropout:
+    range: [0.0, 1.0]
+    value: 0.25
+experiment:
+  virtual_frame_rate: 60
+  early_stopping:
+    disabled: false
+    min_delta: 0.0
+    patience: 10
+    monitor: val_RMSE/sum
+    mode: min
+debug_params:
+  dataset:
+    split:
+      subjects:
+        train: [S1]
+        val: [S4]
+        test: [S5]
+  experiment:
+    epochs:
+      minimum: 1
+      maximum: 1
+    early_stopping:
+      disabled: true
+    resume_from_checkpoint: null

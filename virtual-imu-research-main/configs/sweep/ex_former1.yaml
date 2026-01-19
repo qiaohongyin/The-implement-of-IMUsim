@@ -1,0 +1,27 @@
+id: null
+configs:
+  program: run_former.py
+  project: vrtual-imu
+  description: sweep for former model
+  name: ex-former1-sweep1
+  method: bayes
+  metric:
+    goal: minimize
+    name: test_RMSE/sum
+  parameters:
+    experiment.prediction_type:
+        values: [direct, residual]
+    experiment.rotation_format:
+        values: [quat, matrix]
+    experiment.z_normalize:
+        values: [True, False]
+    experiment.weight_decay:
+        values: [0.0, 0.01, 0.001]
+    experiment.loss_func:
+        values: [RMSE, STFT, RMSE+STFT]
+    model.use_trajectory:
+        values: [True, False]
+    model.dropout:
+        values: [0.0, 0.125, 0.25, 0.5]
+    model.conv_kernel_size:
+        values: [3, 5, 7]

@@ -1,0 +1,3 @@
+# Mount NAS
+# //192.168.7.42/kadono/ /volumes/cafe-storage cifs vers=3.0,uid=1026,gid=1026,username=student,password=rhot-beas-bown,forceuid,forcegid 0
+192.168.7.42:/volume1/kadono/ /volumes/cafe-storage nfs auto,nofail,noatime,nolock,intr,tcp,actimeo=1800 0 0

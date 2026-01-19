@@ -1,0 +1,35 @@
+mode:
+  choice: [train, test, train/test, sweep]
+  value: null
+prediction_type:
+  choice: [direct, residual]
+  value: direct
+rotation_format:
+  choice: [quat, matrix, rotvec]
+  value: matrix
+sensor_units:
+  acc: m/s^2
+  gyro: rad/s
+use_triple_triangles: false
+calibrate_rotation: true
+transform_distribution: false
+z_normalize: false
+window_size: 600
+window_stride: 1
+batch_size: 256
+lr: 0.001
+weight_decay: 0.0
+epochs:
+  minimum: 50
+  maximum: 500
+loss_func:
+  choice: [RMSE, MAE, MSE, STFT, RMSE+STFT]
+  value: RMSE
+loss_weights:
+  alpha:
+    range: [0.0, 1.0]
+    value: 0.5
+  stft:
+    spectral: 0.5
+    magnitude: 0.5
+resume_from_checkpoint: null
